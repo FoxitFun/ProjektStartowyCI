@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<!-- Wizualizacja 3 · Wynik testu – Top 10 (dane przykładowe) -->
+<!-- Wizualizacja 3 · Wynik testu – Top 10 -->
 <ScrollPane styleClass="scroll-content" fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="pl.mkrol.cancerid.controller.ResultController">
 <VBox styleClass="content">
@@ -23,7 +23,7 @@
     <HBox spacing="10" alignment="CENTER_LEFT">
         <VBox spacing="4" HBox.hgrow="ALWAYS">
             <Label styleClass="h1" text="Twoje wyniki: 10 chorób o najwyższej zgodności"/>
-            <Label styleClass="subtitle" text="Mężczyzna, 47 lat · 5 objawów · mazowieckie"/>
+            <Label styleClass="subtitle" text="Mężczyzna, 47 lat · 5 objawów · podkarpackie"/>
         </VBox>
         <Button styleClass="btn-secondary" text="Eksportuj PDF"/>
         <Button styleClass="btn-secondary" text="Nowy test" onAction="#onNewTest"/>
@@ -126,6 +126,5 @@
         <Button styleClass="btn-hosp" text="Ośrodki w woj." onAction="#onHospitals"/>
     </HBox>
 
-    <Label styleClass="note" text="Dane na makiecie są przykładowe i służą wyłącznie ilustracji układu ekranu."/>
 </VBox>
 </ScrollPane>

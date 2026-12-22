@@ -33,7 +33,7 @@
                      content="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>
             <Region VBox.vgrow="ALWAYS"/>
             <Label styleClass="tile-title" text="Choroby"/>
-            <Label styleClass="tile-desc" wrapText="true" text="Poznaj 40+ nowotworów: objawy, czynniki ryzyka, profilaktyka."/>
+            <Label styleClass="tile-desc" wrapText="true" text="Wiedza i profilaktyka są kluczowe – poznajmy choroby nowotworowe."/>
             <Button styleClass="tile-button" text="Przeglądaj →" onAction="#onOpenCancers"/>
         </VBox>
 
@@ -41,7 +41,7 @@
             <SVGPath styleClass="tile-icon" scaleX="1.6" scaleY="1.6"
                      content="M3 7h18v14H3z M9 7V4h6v3 M12 10v8 M8 14h8"/>
             <Region VBox.vgrow="ALWAYS"/>
-            <Label styleClass="tile-title" text="Szpitale i&#10;lekarze"/>
+            <Label styleClass="tile-title" text="Szpitale"/>
             <Label styleClass="tile-desc" wrapText="true" text="Znajdź ośrodek onkologiczny w swoim województwie."/>
             <Button styleClass="tile-button" text="Wyszukaj →" onAction="#onOpenHospitals"/>
         </VBox>
@@ -54,7 +54,7 @@
                 <Label styleClass="h2" text="Ostatni test"/>
                 <Label styleClass="subtitle" text="· 12.12.2026"/>
             </HBox>
-            <Label styleClass="subtitle" text="7 objawów · najwyższa zgodność 68 %"/>
+            <Label styleClass="subtitle" text="5 objawów · najwyższa zgodność 72 %"/>
             <Button styleClass="btn-secondary" text="Zobacz wynik" onAction="#onShowLastResult"/>
         </VBox>
 

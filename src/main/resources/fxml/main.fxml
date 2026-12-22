@@ -28,7 +28,7 @@
             <Button fx:id="navCancers" styleClass="nav-item" text="Choroby" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#onCancers">
                 <graphic><Region styleClass="dot, dot-cancer"/></graphic>
             </Button>
-            <Button fx:id="navHospitals" styleClass="nav-item" text="Szpitale i lekarze" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#onHospitals">
+            <Button fx:id="navHospitals" styleClass="nav-item" text="Szpitale" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#onHospitals">
                 <graphic><Region styleClass="dot, dot-hosp"/></graphic>
             </Button>
             <Button fx:id="navHistory" styleClass="nav-item" text="Historia testów" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#onHistory">

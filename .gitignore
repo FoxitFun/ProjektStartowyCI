@@ -34,3 +34,34 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### IntelliJ IDEA (dodatkowe) ###
+out/
+.idea_modules/
+atlassian-ide-plugin.xml
+
+### Windows ###
+Thumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+### Java / JVM ###
+*.log
+*.stackdump
+hs_err_pid*
+replay_pid*
+
+### Lokalne dane aplikacji (SQLite – dane użytkownika, nie do repo) ###
+*.db
+*.sqlite
+*.db-journal
+
+### Pliki tymczasowe edytorów ###
+*.tmp
+*.bak
+*.swp
+*~
+
+### Lokalne ustawienia / sekrety ###
+.env
+.claude/settings.local.json

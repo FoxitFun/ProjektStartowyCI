@@ -146,7 +146,7 @@
 .check-box:selected > .box > .mark { -fx-background-color: white; }
 .check-box > .box { -fx-background-radius: 3; -fx-border-color: #9AA8B6; -fx-border-radius: 3; -fx-background-color: white; }
 
-/* Przełącznik segmentowy (płeć, czas trwania, Szpitale/Lekarze) */
+/* Przełącznik segmentowy (np. płeć) */
 .segment {
     -fx-background-color: white;
     -fx-background-radius: 0;
@@ -155,7 +155,6 @@
     -fx-cursor: hand;
 }
 .segment:selected { -fx-background-color: -c-test; -fx-text-fill: white; -fx-font-weight: bold; -fx-border-color: -c-test; }
-.segment-hosp:selected { -fx-background-color: -c-hosp; -fx-border-color: -c-hosp; }
 
 /* Pasek postępu kroków kreatora */
 .step      { -fx-background-color: #DDE3E9; -fx-background-radius: 3; -fx-pref-height: 5; -fx-max-height: 5; }
@@ -244,3 +243,18 @@
 
 /* ---------- Ekran zastępczy ---------- */
 .placeholder-icon { -fx-font-size: 40px; -fx-text-fill: #A8B5C2; }
+
+/* ---------- Przewijana lista objawów ---------- */
+.symptom-list {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-color: -c-border;
+    -fx-border-radius: 10;
+    -fx-padding: 4;
+}
+.symptom-list > .viewport { -fx-background-color: white; }
+.symptom-grid { -fx-padding: 12 14; }
+
+/* ---------- Źródło opisu choroby ---------- */
+.tab-scroll, .tab-scroll > .viewport { -fx-background-color: white; -fx-background-insets: 0; -fx-padding: 0; }
+.source-link { -fx-text-fill: -c-cancer; -fx-font-size: 11px; }

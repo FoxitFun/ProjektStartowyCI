@@ -2,6 +2,7 @@
 
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
 <?import javafx.scene.control.SplitPane?>
 <?import javafx.scene.control.Tab?>
 <?import javafx.scene.control.TabPane?>
@@ -73,9 +74,10 @@
 
         <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
             <Tab text="Opis">
-                <VBox spacing="14" style="-fx-padding: 14 0 0 0;">
-                    <Label wrapText="true"
-                           text="Opis choroby w przystępnym języku: czym jest, jak się rozwija, główne typy. Treści przygotowane na podstawie wiarygodnych źródeł (np. materiałów edukacyjnych ośrodków onkologicznych) z podaną datą aktualizacji."/>
+                <ScrollPane styleClass="tab-scroll" fitToWidth="true">
+                <VBox spacing="14" style="-fx-padding: 14 8 0 0;">
+                    <Label wrapText="true" text="Rak płuca to nowotwór pochodzący z komórek nabłonkowych wyściełających drogi oddechowe. Wyróżnia się tu dwie główne grupy: niedrobnokomórkowy rak płuca (NDRP), który stanowi około 85% zachorowań, oraz drobnokomórkowy rak płuca (DRP) — 13% zachorowań. Podział ten wynika z różnic w ich biologii, leczeniu i rokowaniu. We wczesnej fazie choroba nie daje żadnych objawów, następnie dochodzi do naciekania okolic śródpiersia, zajęcia węzłów chłonnych i przerzutów, m.in. do wątroby, mózgu czy szpiku kostnego."/>
+                    <Label wrapText="true" text="To najczęściej występujący nowotwór złośliwy w Polsce, a także jeden z najgorzej rokujących. Głównym czynnikiem zwiększającym ryzyko rozwoju choroby jest narażenie na substancje rakotwórcze, w szczególności zawarte w dymie tytoniowym. W ostatnich latach współczynniki zachorowalności utrzymują się na stałym poziomie, jednak systematycznie wzrasta liczba zachorowań wśród kobiet przy jednoczesnym jej spadku wśród mężczyzn."/>
                     <HBox spacing="12">
                         <VBox styleClass="info-box" HBox.hgrow="ALWAYS" maxWidth="Infinity">
                             <Label styleClass="field-label" text="NAJCZĘSTSZY WIEK"/>
@@ -99,9 +101,13 @@
                         <Label styleClass="badge, badge-grey" text="utrata masy ciała"/>
                         <Label styleClass="badge, badge-grey" text="chrypka"/>
                     </FlowPane>
-                    <Label styleClass="note" wrapText="true"
-                           text="Źródło i data aktualizacji widoczne pod każdym opisem · treści na makiecie poglądowe"/>
+                    <VBox spacing="2">
+                        <Label styleClass="note" text="Źródło: onkologia.pacjent.gov.pl"/>
+                        <Label styleClass="source-link" wrapText="true"
+                               text="Więcej informacji: https://onkologia.pacjent.gov.pl/pl/kompendium-chorob-nowotworowych/pluco"/>
+                    </VBox>
                 </VBox>
+                </ScrollPane>
             </Tab>
             <Tab text="Objawy">
                 <Label styleClass="subtitle" text="Lista objawów – w przygotowaniu." style="-fx-padding: 14 0;"/>
