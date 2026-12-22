@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ProgressBar?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Wizualizacja 3 · Wynik testu – Top 10 (dane przykładowe) -->
+<ScrollPane styleClass="scroll-content" fitToWidth="true" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pl.mkrol.cancerid.controller.ResultController">
+<VBox styleClass="content">
+
+    <Label styleClass="breadcrumb" text="Start › Test zgodności › Wynik"/>
+    <HBox spacing="8">
+        <Region styleClass="step, step-done" HBox.hgrow="ALWAYS"/>
+        <Region styleClass="step, step-done" HBox.hgrow="ALWAYS"/>
+        <Region styleClass="step, step-done" HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <HBox spacing="10" alignment="CENTER_LEFT">
+        <VBox spacing="4" HBox.hgrow="ALWAYS">
+            <Label styleClass="h1" text="Twoje wyniki: 10 chorób o najwyższej zgodności"/>
+            <Label styleClass="subtitle" text="Mężczyzna, 47 lat · 5 objawów · mazowieckie"/>
+        </VBox>
+        <Button styleClass="btn-secondary" text="Eksportuj PDF"/>
+        <Button styleClass="btn-secondary" text="Nowy test" onAction="#onNewTest"/>
+    </HBox>
+
+    <!-- Baner przy objawach alarmowych -->
+    <HBox styleClass="warning-banner" alignment="CENTER_LEFT">
+        <Label text="⚠" style="-fx-font-size: 14px;"/>
+        <Label text="Zaznaczono objaw alarmowy (duszność)." style="-fx-font-weight: bold;"/>
+        <Label wrapText="true" text="Wynik nie jest diagnozą. Zalecamy jak najszybszą konsultację z lekarzem rodzinnym."/>
+    </HBox>
+
+    <!-- Ranking -->
+    <VBox styleClass="card" style="-fx-padding: 8 0 4 0;">
+        <HBox styleClass="result-header" spacing="12">
+            <Label text="#" minWidth="22"/>
+            <Label text="CHOROBA" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <Label text="ZGODNOŚĆ" prefWidth="300"/>
+        </HBox>
+
+        <HBox styleClass="result-row, selected">
+            <Label text="1" minWidth="22" style="-fx-font-weight: bold;"/>
+            <HBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                <Label text="Rak płuca" style="-fx-font-weight: bold;"/>
+                <Label styleClass="badge, badge-alarm" text="wysoka"/>
+            </HBox>
+            <ProgressBar styleClass="bar-strong" progress="0.72" prefWidth="240"/>
+            <Label styleClass="result-pct" text="72 %"/>
+        </HBox>
+        <HBox styleClass="result-row">
+            <Label text="2" minWidth="22" style="-fx-font-weight: bold;"/>
+            <HBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                <Label text="Chłoniak Hodgkina"/>
+                <Label styleClass="badge, badge-medium" text="średnia"/>
+            </HBox>
+            <ProgressBar styleClass="bar-strong" progress="0.58" prefWidth="240"/>
+            <Label styleClass="result-pct" text="58 %"/>
+        </HBox>
+        <HBox styleClass="result-row">
+            <Label text="3" minWidth="22" style="-fx-font-weight: bold;"/>
+            <HBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                <Label text="Chłoniak nieziarniczy"/>
+                <Label styleClass="badge, badge-medium" text="średnia"/>
+            </HBox>
+            <ProgressBar styleClass="bar-strong" progress="0.54" prefWidth="240"/>
+            <Label styleClass="result-pct" text="54 %"/>
+        </HBox>
+        <HBox styleClass="result-row">
+            <Label text="4" minWidth="22" style="-fx-font-weight: bold;"/>
+            <HBox spacing="8" HBox.hgrow="ALWAYS" alignment="CENTER_LEFT">
+                <Label text="Międzybłoniak opłucnej"/>
+                <Label styleClass="badge, badge-medium" text="średnia"/>
+            </HBox>
+            <ProgressBar styleClass="bar-strong" progress="0.47" prefWidth="240"/>
+            <Label styleClass="result-pct" text="47 %"/>
+        </HBox>
+        <HBox styleClass="result-row">
+            <Label text="5" minWidth="22" style="-fx-font-weight: bold;"/>
+            <Label text="Rak krtani" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <ProgressBar styleClass="bar-mid" progress="0.39" prefWidth="240"/>
+            <Label styleClass="result-pct" text="39 %"/>
+        </HBox>
+        <HBox styleClass="result-row">
+            <Label text="6" minWidth="22" style="-fx-font-weight: bold;"/>
+            <Label text="Białaczka przewlekła" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <ProgressBar styleClass="bar-mid" progress="0.35" prefWidth="240"/>
+            <Label styleClass="result-pct" text="35 %"/>
+        </HBox>
+        <HBox styleClass="result-row">
+            <Label text="7" minWidth="22" style="-fx-font-weight: bold;"/>
+            <Label text="Rak żołądka" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <ProgressBar styleClass="bar-weak" progress="0.29" prefWidth="240"/>
+            <Label styleClass="result-pct" text="29 %"/>
+        </HBox>
+        <HBox styleClass="result-row">
+            <Label text="8" minWidth="22" style="-fx-font-weight: bold;"/>
+            <Label text="Rak trzustki" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <ProgressBar styleClass="bar-weak" progress="0.26" prefWidth="240"/>
+            <Label styleClass="result-pct" text="26 %"/>
+        </HBox>
+        <HBox styleClass="result-row">
+            <Label text="9" minWidth="22" style="-fx-font-weight: bold;"/>
+            <Label text="Rak nerki" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <ProgressBar styleClass="bar-weak" progress="0.21" prefWidth="240"/>
+            <Label styleClass="result-pct" text="21 %"/>
+        </HBox>
+        <HBox styleClass="result-row">
+            <Label text="10" minWidth="22" style="-fx-font-weight: bold;"/>
+            <Label text="Szpiczak plazmocytowy" HBox.hgrow="ALWAYS" maxWidth="Infinity"/>
+            <ProgressBar styleClass="bar-weak" progress="0.18" prefWidth="240"/>
+            <Label styleClass="result-pct" text="18 %"/>
+        </HBox>
+    </VBox>
+
+    <!-- Szczegóły zaznaczonej pozycji + skróty do modułów -->
+    <HBox styleClass="card" spacing="10" alignment="CENTER_LEFT">
+        <Label wrapText="true" HBox.hgrow="ALWAYS" maxWidth="Infinity"
+               text="Rak płuca · pasujące objawy: kaszel, duszność, utrata masy ciała, zmęczenie · czynnik: palenie"/>
+        <Button styleClass="btn-cancer" text="O chorobie" onAction="#onAboutDisease"/>
+        <Button styleClass="btn-hosp" text="Ośrodki w woj." onAction="#onHospitals"/>
+    </HBox>
+
+    <Label styleClass="note" text="Dane na makiecie są przykładowe i służą wyłącznie ilustracji układu ekranu."/>
+</VBox>
+</ScrollPane>

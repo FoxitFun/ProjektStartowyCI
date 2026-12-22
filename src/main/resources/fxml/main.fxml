@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Główne okno: stałe menu boczne (left) + wymienny ekran (center, podmieniany przez Navigator). -->
+<BorderPane fx:id="root" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="pl.mkrol.cancerid.controller.MainController">
+    <left>
+        <VBox styleClass="sidebar">
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <padding><Insets left="6" bottom="22"/></padding>
+                <Label styleClass="logo-badge" text="CI"/>
+                <Label styleClass="logo-text" text="Cancer&#10;Indyfikator"/>
+            </HBox>
+
+            <Button fx:id="navHome" styleClass="nav-item" text="Start" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#onHome">
+                <graphic><Region styleClass="dot, dot-home"/></graphic>
+            </Button>
+            <Button fx:id="navTest" styleClass="nav-item" text="Test zgodności" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#onTest">
+                <graphic><Region styleClass="dot, dot-test"/></graphic>
+            </Button>
+            <Button fx:id="navCancers" styleClass="nav-item" text="Choroby" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#onCancers">
+                <graphic><Region styleClass="dot, dot-cancer"/></graphic>
+            </Button>
+            <Button fx:id="navHospitals" styleClass="nav-item" text="Szpitale i lekarze" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#onHospitals">
+                <graphic><Region styleClass="dot, dot-hosp"/></graphic>
+            </Button>
+            <Button fx:id="navHistory" styleClass="nav-item" text="Historia testów" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#onHistory">
+                <graphic><Region styleClass="dot, dot-other"/></graphic>
+            </Button>
+            <Button fx:id="navSettings" styleClass="nav-item" text="Ustawienia" maxWidth="Infinity" alignment="CENTER_LEFT" onAction="#onSettings">
+                <graphic><Region styleClass="dot, dot-other"/></graphic>
+            </Button>
+
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label styleClass="sidebar-note" wrapText="true"
+                   text="Narzędzie edukacyjne.&#10;Nie zastępuje porady lekarza."/>
+        </VBox>
+    </left>
+</BorderPane>

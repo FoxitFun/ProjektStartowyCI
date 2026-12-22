@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Ekran zastępczy dla modułów bez makiety (Historia testów, Ustawienia) -->
+<VBox styleClass="content" alignment="CENTER" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+    <Label styleClass="placeholder-icon" text="⏳"/>
+    <Label styleClass="h1" text="Moduł w przygotowaniu"/>
+    <Label styleClass="subtitle" text="Ten ekran powstanie w kolejnym etapie projektu."/>
+</VBox>

@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- Wizualizacja 1 · Ekran główny (kafelki) -->
+<VBox styleClass="content" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pl.mkrol.cancerid.controller.HomeController">
+
+    <Label styleClass="breadcrumb" text="Start"/>
+    <VBox spacing="4">
+        <Label styleClass="h1" text="Dzień dobry! Od czego zaczynamy?"/>
+        <Label styleClass="subtitle" text="Wybierz jeden z modułów. Możesz w każdej chwili przełączać się w menu po lewej."/>
+    </VBox>
+
+    <!-- Trzy duże kafelki: cały kafelek jest klikalny -->
+    <HBox spacing="18">
+        <VBox styleClass="tile, tile-test" HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#onOpenTest">
+            <SVGPath styleClass="tile-icon" scaleX="1.6" scaleY="1.6"
+                     content="M6 2h9l4 4v16H6z M9 10h7 M9 14h7 M9 18h4"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label styleClass="tile-title" text="Test&#10;zgodności"/>
+            <Label styleClass="tile-desc" wrapText="true" text="Podaj dane i objawy. Otrzymasz listę Top 10 możliwych chorób."/>
+            <Button styleClass="tile-button" text="Rozpocznij test →" onAction="#onOpenTest"/>
+        </VBox>
+
+        <VBox styleClass="tile, tile-cancer" HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#onOpenCancers">
+            <SVGPath styleClass="tile-icon" scaleX="1.6" scaleY="1.6"
+                     content="M2 5h7a3 3 0 0 1 3 3v12a2 2 0 0 0-2-2H2z M22 5h-7a3 3 0 0 0-3 3v12a2 2 0 0 1 2-2h8z"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label styleClass="tile-title" text="Choroby"/>
+            <Label styleClass="tile-desc" wrapText="true" text="Poznaj 40+ nowotworów: objawy, czynniki ryzyka, profilaktyka."/>
+            <Button styleClass="tile-button" text="Przeglądaj →" onAction="#onOpenCancers"/>
+        </VBox>
+
+        <VBox styleClass="tile, tile-hosp" HBox.hgrow="ALWAYS" maxWidth="Infinity" onMouseClicked="#onOpenHospitals">
+            <SVGPath styleClass="tile-icon" scaleX="1.6" scaleY="1.6"
+                     content="M3 7h18v14H3z M9 7V4h6v3 M12 10v8 M8 14h8"/>
+            <Region VBox.vgrow="ALWAYS"/>
+            <Label styleClass="tile-title" text="Szpitale i&#10;lekarze"/>
+            <Label styleClass="tile-desc" wrapText="true" text="Znajdź ośrodek onkologiczny w swoim województwie."/>
+            <Button styleClass="tile-button" text="Wyszukaj →" onAction="#onOpenHospitals"/>
+        </VBox>
+    </HBox>
+
+    <HBox spacing="18">
+        <!-- Ostatni test -->
+        <VBox styleClass="card" spacing="10" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <HBox spacing="4">
+                <Label styleClass="h2" text="Ostatni test"/>
+                <Label styleClass="subtitle" text="· 12.12.2026"/>
+            </HBox>
+            <Label styleClass="subtitle" text="7 objawów · najwyższa zgodność 68 %"/>
+            <Button styleClass="btn-secondary" text="Zobacz wynik" onAction="#onShowLastResult"/>
+        </VBox>
+
+        <!-- Ciekawostka profilaktyczna -->
+        <VBox styleClass="tip-card" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <Label styleClass="tip-title" text="Wiedziałeś, że…"/>
+            <Label styleClass="tip-text" wrapText="true"
+                   text="Regularne badania przesiewowe zwiększają szansę na wczesne wykrycie."/>
+        </VBox>
+    </HBox>
+</VBox>

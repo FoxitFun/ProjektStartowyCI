@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.SplitPane?>
+<?import javafx.scene.control.Tab?>
+<?import javafx.scene.control.TabPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Wizualizacja 4 · Przeglądanie chorób (lista + szczegóły) -->
+<SplitPane styleClass="content" dividerPositions="0.38" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+           fx:controller="pl.mkrol.cancerid.controller.CancerController">
+
+    <fx:define>
+        <ToggleGroup fx:id="categoryGroup"/>
+    </fx:define>
+
+    <!-- Lewa strona: wyszukiwarka, filtry, lista -->
+    <VBox spacing="12" minWidth="280">
+        <Label styleClass="breadcrumb" text="Start › Choroby"/>
+        <Label styleClass="h1" text="Choroby nowotworowe"/>
+        <TextField promptText="🔍  Szukaj po nazwie lub objawie…"/>
+        <FlowPane hgap="6" vgap="6">
+            <ToggleButton styleClass="chip, chip-cancer" text="Wszystkie" toggleGroup="$categoryGroup" selected="true"/>
+            <ToggleButton styleClass="chip, chip-cancer" text="Układ oddechowy" toggleGroup="$categoryGroup"/>
+            <ToggleButton styleClass="chip, chip-cancer" text="Pokarmowy" toggleGroup="$categoryGroup"/>
+            <ToggleButton styleClass="chip, chip-cancer" text="Krew" toggleGroup="$categoryGroup"/>
+            <ToggleButton styleClass="chip, chip-cancer" text="Skóra" toggleGroup="$categoryGroup"/>
+        </FlowPane>
+
+        <VBox styleClass="list-card">
+            <VBox styleClass="list-item">
+                <Label styleClass="list-title" text="Rak jelita grubego"/>
+                <Label styleClass="note" text="Układ pokarmowy · C18–C20"/>
+            </VBox>
+            <VBox styleClass="list-item, selected">
+                <Label styleClass="list-title" text="Rak płuca"/>
+                <Label styleClass="note" text="Układ oddechowy · C34"/>
+            </VBox>
+            <VBox styleClass="list-item">
+                <Label styleClass="list-title" text="Rak piersi"/>
+                <Label styleClass="note" text="Gruczoł piersiowy · C50"/>
+            </VBox>
+            <VBox styleClass="list-item">
+                <Label styleClass="list-title" text="Rak prostaty"/>
+                <Label styleClass="note" text="Układ moczowo-płciowy · C61"/>
+            </VBox>
+            <VBox styleClass="list-item">
+                <Label styleClass="list-title" text="Czerniak skóry"/>
+                <Label styleClass="note" text="Skóra · C43"/>
+            </VBox>
+            <VBox styleClass="list-item">
+                <Label styleClass="list-title" text="Białaczki"/>
+                <Label styleClass="note" text="Krew i szpik · C91–C95"/>
+            </VBox>
+        </VBox>
+    </VBox>
+
+    <!-- Prawa strona: karta choroby -->
+    <VBox styleClass="card" spacing="12" minWidth="420">
+        <HBox alignment="CENTER_LEFT">
+            <Label styleClass="badge, badge-cancer" text="Układ oddechowy · C34"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button styleClass="btn-hosp" text="Gdzie się leczyć →" onAction="#onWhereToTreat"/>
+        </HBox>
+        <Label styleClass="h1" text="Rak płuca"/>
+
+        <TabPane tabClosingPolicy="UNAVAILABLE" VBox.vgrow="ALWAYS">
+            <Tab text="Opis">
+                <VBox spacing="14" style="-fx-padding: 14 0 0 0;">
+                    <Label wrapText="true"
+                           text="Opis choroby w przystępnym języku: czym jest, jak się rozwija, główne typy. Treści przygotowane na podstawie wiarygodnych źródeł (np. materiałów edukacyjnych ośrodków onkologicznych) z podaną datą aktualizacji."/>
+                    <HBox spacing="12">
+                        <VBox styleClass="info-box" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <Label styleClass="field-label" text="NAJCZĘSTSZY WIEK"/>
+                            <Label styleClass="info-value" text="powyżej 60 lat" wrapText="true"/>
+                        </VBox>
+                        <VBox styleClass="info-box" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <Label styleClass="field-label" text="GŁÓWNY CZYNNIK"/>
+                            <Label styleClass="info-value" text="palenie tytoniu" wrapText="true"/>
+                        </VBox>
+                        <VBox styleClass="info-box" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+                            <Label styleClass="field-label" text="BADANIE"/>
+                            <Label styleClass="info-value" text="TK klatki piersiowej" wrapText="true"/>
+                        </VBox>
+                    </HBox>
+                    <Label styleClass="h2" text="Typowe objawy"/>
+                    <FlowPane hgap="6" vgap="6">
+                        <Label styleClass="badge, badge-grey" text="przewlekły kaszel"/>
+                        <Label styleClass="badge, badge-grey" text="duszność"/>
+                        <Label styleClass="badge, badge-alarm" text="krwioplucie"/>
+                        <Label styleClass="badge, badge-grey" text="ból w klatce piersiowej"/>
+                        <Label styleClass="badge, badge-grey" text="utrata masy ciała"/>
+                        <Label styleClass="badge, badge-grey" text="chrypka"/>
+                    </FlowPane>
+                    <Label styleClass="note" wrapText="true"
+                           text="Źródło i data aktualizacji widoczne pod każdym opisem · treści na makiecie poglądowe"/>
+                </VBox>
+            </Tab>
+            <Tab text="Objawy">
+                <Label styleClass="subtitle" text="Lista objawów – w przygotowaniu." style="-fx-padding: 14 0;"/>
+            </Tab>
+            <Tab text="Czynniki ryzyka">
+                <Label styleClass="subtitle" text="Czynniki ryzyka – w przygotowaniu." style="-fx-padding: 14 0;"/>
+            </Tab>
+            <Tab text="Diagnostyka">
+                <Label styleClass="subtitle" text="Diagnostyka – w przygotowaniu." style="-fx-padding: 14 0;"/>
+            </Tab>
+            <Tab text="Profilaktyka">
+                <Label styleClass="subtitle" text="Profilaktyka – w przygotowaniu." style="-fx-padding: 14 0;"/>
+            </Tab>
+        </TabPane>
+    </VBox>
+</SplitPane>

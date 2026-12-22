@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.CheckBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Wizualizacja 2b · Test zgodności – krok 2: objawy -->
+<VBox styleClass="content" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="pl.mkrol.cancerid.controller.TestWizardController">
+
+    <fx:define>
+        <ToggleGroup fx:id="categoryGroup"/>
+        <ToggleGroup fx:id="durationGroup"/>
+    </fx:define>
+
+    <Label styleClass="breadcrumb" text="Start › Test zgodności › Objawy"/>
+    <HBox spacing="8">
+        <Region styleClass="step, step-done" HBox.hgrow="ALWAYS"/>
+        <Region styleClass="step, step-done" HBox.hgrow="ALWAYS"/>
+        <Region styleClass="step" HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <Label styleClass="h1" text="Krok 2. Zaznacz objawy"/>
+
+    <HBox spacing="12" alignment="CENTER_LEFT" maxWidth="760">
+        <TextField promptText="🔍  Szukaj objawu…" HBox.hgrow="ALWAYS"/>
+        <Label styleClass="badge, badge-info" text="Zaznaczono: 5"/>
+    </HBox>
+
+    <!-- Zakładki = układy ciała -->
+    <FlowPane hgap="8" vgap="8" maxWidth="760">
+        <ToggleButton styleClass="chip" text="Ogólne" toggleGroup="$categoryGroup" selected="true"/>
+        <ToggleButton styleClass="chip" text="Układ oddechowy" toggleGroup="$categoryGroup"/>
+        <ToggleButton styleClass="chip" text="Pokarmowy" toggleGroup="$categoryGroup"/>
+        <ToggleButton styleClass="chip" text="Skóra" toggleGroup="$categoryGroup"/>
+        <ToggleButton styleClass="chip" text="Moczowo-płciowy" toggleGroup="$categoryGroup"/>
+        <ToggleButton styleClass="chip" text="Inne" toggleGroup="$categoryGroup"/>
+    </FlowPane>
+
+    <GridPane styleClass="card" hgap="20" vgap="12" maxWidth="760">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+        <CheckBox text="Niezamierzona utrata masy ciała" selected="true" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+        <CheckBox text="Przewlekłe zmęczenie" selected="true" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+        <CheckBox text="Gorączka bez przyczyny" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+        <CheckBox text="Nocne poty" selected="true" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+        <CheckBox text="Powiększone węzły chłonne" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+        <CheckBox text="Utrata apetytu" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        <CheckBox text="Przewlekły kaszel (&gt; 3 tyg.)" selected="true" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+        <CheckBox text="Bóle kości" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        <HBox spacing="8" alignment="CENTER_LEFT" GridPane.rowIndex="4" GridPane.columnIndex="0">
+            <CheckBox text="Duszność" selected="true"/>
+            <Label styleClass="alarm-dot" text="!">
+                <tooltip><Tooltip text="Objaw alarmowy – skonsultuj się pilnie z lekarzem."/></tooltip>
+            </Label>
+        </HBox>
+        <CheckBox text="Zmiany na skórze" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+    </GridPane>
+
+    <Label styleClass="field-label" text="JAK DŁUGO TRWAJĄ OBJAWY?"/>
+    <HBox maxWidth="760">
+        <ToggleButton styleClass="segment" text="&lt; 2 tyg." toggleGroup="$durationGroup" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        <ToggleButton styleClass="segment" text="2–4 tyg." toggleGroup="$durationGroup" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        <ToggleButton styleClass="segment" text="1–3 mies." toggleGroup="$durationGroup" selected="true" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+        <ToggleButton styleClass="segment" text="&gt; 3 mies." toggleGroup="$durationGroup" maxWidth="Infinity" HBox.hgrow="ALWAYS"/>
+    </HBox>
+
+    <HBox maxWidth="760">
+        <Button styleClass="btn-secondary" text="← Wstecz" onAction="#onBack"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button styleClass="btn-primary" text="Oblicz wynik →" onAction="#onCalculate"/>
+    </HBox>
+</VBox>

@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.String?>
+<?import javafx.collections.FXCollections?>
+<?import javafx.scene.Group?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ToggleButton?>
+<?import javafx.scene.control.ToggleGroup?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.Circle?>
+<?import javafx.scene.shape.Polygon?>
+<?import javafx.scene.shape.SVGPath?>
+
+<!-- Wizualizacja 5 · Szpitale i lekarze w województwie (dane fikcyjne) -->
+<VBox styleClass="content" xmlns="http://javafx.com/javafx/21" xmlns:fx="http://javafx.com/fxml/1">
+
+    <fx:define>
+        <ToggleGroup fx:id="modeGroup"/>
+    </fx:define>
+
+    <Label styleClass="breadcrumb" text="Start › Szpitale i lekarze"/>
+    <HBox alignment="CENTER_LEFT">
+        <Label styleClass="h1" text="Ośrodki i specjaliści"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <ToggleButton styleClass="segment, segment-hosp" text="Szpitale" toggleGroup="$modeGroup" selected="true" prefWidth="120"/>
+        <ToggleButton styleClass="segment, segment-hosp" text="Lekarze" toggleGroup="$modeGroup" prefWidth="120"/>
+    </HBox>
+
+    <!-- Filtry -->
+    <HBox spacing="14" alignment="BOTTOM_LEFT">
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label styleClass="field-label" text="WOJEWÓDZTWO"/>
+            <ComboBox maxWidth="Infinity">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="mazowieckie"/>
+                        <String fx:value="małopolskie"/>
+                        <String fx:value="śląskie"/>
+                    </FXCollections>
+                </items>
+                <value><String fx:value="mazowieckie"/></value>
+            </ComboBox>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label styleClass="field-label" text="MIASTO"/>
+            <ComboBox maxWidth="Infinity">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="wszystkie"/>
+                        <String fx:value="Warszawa"/>
+                        <String fx:value="Radom"/>
+                        <String fx:value="Płock"/>
+                    </FXCollections>
+                </items>
+                <value><String fx:value="wszystkie"/></value>
+            </ComboBox>
+        </VBox>
+        <VBox spacing="6" HBox.hgrow="ALWAYS">
+            <Label styleClass="field-label" text="NOWOTWÓR"/>
+            <ComboBox maxWidth="Infinity">
+                <items>
+                    <FXCollections fx:factory="observableArrayList">
+                        <String fx:value="wszystkie"/>
+                        <String fx:value="rak płuca"/>
+                        <String fx:value="rak piersi"/>
+                        <String fx:value="rak jelita grubego"/>
+                    </FXCollections>
+                </items>
+                <value><String fx:value="rak płuca"/></value>
+            </ComboBox>
+        </VBox>
+        <Button styleClass="btn-hosp" text="Szukaj"/>
+    </HBox>
+
+    <Label styleClass="note" text="Znaleziono 3 ośrodki · sortuj: nazwa ▾"/>
+
+    <HBox spacing="18" VBox.vgrow="ALWAYS">
+        <!-- Lista ośrodków -->
+        <VBox spacing="12" HBox.hgrow="ALWAYS" maxWidth="Infinity">
+            <VBox styleClass="card, hospital-card, selected">
+                <HBox alignment="CENTER_LEFT">
+                    <Label styleClass="h2" text="Wojewódzkie Centrum Onkologii (przykład)"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label styleClass="badge, badge-medium" text="onkologia"/>
+                </HBox>
+                <Label styleClass="subtitle" text="ul. Przykładowa 1, Warszawa · tel. 00 000 00 00"/>
+                <FlowPane hgap="6" vgap="6">
+                    <Label styleClass="badge, badge-grey" text="torakochirurgia"/>
+                    <Label styleClass="badge, badge-grey" text="radioterapia"/>
+                    <Label styleClass="badge, badge-grey" text="chemioterapia"/>
+                </FlowPane>
+            </VBox>
+            <VBox styleClass="card, hospital-card">
+                <HBox alignment="CENTER_LEFT">
+                    <Label styleClass="h2" text="Szpital Specjalistyczny nr 2 (przykład)"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label styleClass="badge, badge-medium" text="pulmonologia"/>
+                </HBox>
+                <Label styleClass="subtitle" text="ul. Testowa 5, Radom · tel. 00 000 00 00"/>
+                <FlowPane hgap="6" vgap="6">
+                    <Label styleClass="badge, badge-grey" text="diagnostyka"/>
+                    <Label styleClass="badge, badge-grey" text="bronchoskopia"/>
+                </FlowPane>
+            </VBox>
+            <VBox styleClass="card, hospital-card">
+                <HBox alignment="CENTER_LEFT">
+                    <Label styleClass="h2" text="Centrum Medyczne „Przykład” (przykład)"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label styleClass="badge, badge-medium" text="onkologia"/>
+                </HBox>
+                <Label styleClass="subtitle" text="ul. Modelowa 12, Płock · tel. 00 000 00 00"/>
+                <FlowPane hgap="6" vgap="6">
+                    <Label styleClass="badge, badge-grey" text="chemioterapia"/>
+                    <Label styleClass="badge, badge-grey" text="poradnia"/>
+                </FlowPane>
+            </VBox>
+        </VBox>
+
+        <!-- Podgląd mapy (poglądowy rysunek) -->
+        <StackPane styleClass="map-box" prefWidth="380" minWidth="300">
+            <Group>
+                <Polygon styleClass="map-region"
+                         points="60,40, 230,20, 300,90, 320,230, 240,320, 70,290, 40,180"/>
+                <SVGPath styleClass="map-river" content="M0 170 C 90 150, 200 200, 360 180"/>
+                <Circle styleClass="map-pin" centerX="120" centerY="100" radius="8"/>
+                <Circle styleClass="map-pin" centerX="200" centerY="165" radius="11"/>
+                <Circle styleClass="map-pin" centerX="245" centerY="260" radius="8"/>
+            </Group>
+            <Label styleClass="subtitle" text="Podgląd mapy województwa (opcjonalnie)"
+                   StackPane.alignment="BOTTOM_LEFT" style="-fx-padding: 12;"/>
+        </StackPane>
+    </HBox>
+
+    <Label styleClass="note"
+           text="Nazwy i adresy na makiecie są fikcyjne. W aplikacji: dane z publicznych rejestrów, z datą weryfikacji i linkiem do źródła."/>
+</VBox>
